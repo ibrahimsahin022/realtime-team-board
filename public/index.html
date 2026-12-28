@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürün geliştirme · Ekipano</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<header><div class="wrap row"><strong><span class="logo"><i></i><i></i><i></i></span>Ekipano</strong>
+<span id="live" role="status">Bağlanıyor</span><span class="profile">İK</span></div></header>
+<main class="wrap">
+<div class="row intro"><h1>Ürün geliştirme</h1><div id="team"></div>
+<button class="primary" id="create" data-icon="plus">Görev ekle</button></div>
+<div class="row tools">
+<div class="switch"><button id="kanban" aria-pressed="true" data-icon="board">Pano</button><button id="list" aria-pressed="false" data-icon="list">Liste</button></div>
+<label class="search" data-icon="search"><input type="search" id="query" placeholder="Görev ara..." aria-label="Görev ara"></label>
+<button class="border" id="filters" data-icon="filter" popovertarget="panel">Filtrele</button>
+</div>
+<div popover id="panel"><label>Öncelik<select id="priorityFilter"></select></label><label>Ekip üyesi<select id="ownerFilter"></select></label><button id="reset">Filtreleri temizle</button></div>
+<p id="error" role="alert"></p>
+<div id="board" tabindex="-1">Görevler yükleniyor…</div>
+</main>
+<dialog aria-labelledby="heading" id="editor">
+<form><div class="row"><h2 id="heading"></h2><button type="button" class="icon cancel" aria-label="Kapat" data-icon="close"></button></div>
+<label>Görev başlığı<input name="title" required maxlength="120" autofocus></label>
+<label>Açıklama<textarea name="description" maxlength="1000" rows="4"></textarea></label>
+<div class="fields"><label>Durum<select name="state"></select></label><label>Öncelik<select name="priority"></select></label><label>Ekip üyesi<select name="owner"></select></label><label>Etiket<select name="tag"></select></label></div>
+<p role="alert"></p>
+<footer><button type="button" class="cancel">Vazgeç</button><button class="primary">Kaydet</button></footer>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="question"><h2 id="question">Görev silinsin mi?</h2><p id="target"></p><p role="alert"></p><footer><button class="cancel border" autofocus>Vazgeç</button><button id="remove" class="primary">Sil</button></footer></dialog>
+<div id="notice" role="status"></div>
+</html>
